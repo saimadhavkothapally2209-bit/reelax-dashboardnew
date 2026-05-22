@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #f0ede8;
+    color: #0c0f1a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d4a85360; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d4a853; }
+}
+
+@layer components {
+  /* --- Sidebar Nav Item --- */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer
+           text-white/50 text-[13.5px] font-normal transition-all duration-200
+           relative overflow-hidden whitespace-nowrap;
+  }
+  .nav-item:hover {
+    @apply bg-white/[0.06] text-white/80;
+  }
+  .nav-item.active {
+    @apply bg-brand-500/10 text-brand-500 font-medium;
+  }
+  .nav-item.active::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-[60%]
+           bg-brand-500 rounded-r-sm;
+  }
+
+  /* --- Buttons --- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           rounded-lg text-[12.5px] font-medium font-sans cursor-pointer
+           transition-all duration-200 border-0 outline-none;
+  }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-brand-500 hover:text-navy;
+  }
+  .btn-outline {
+    @apply bg-sand text-navy border border-gray-200
+           hover:border-brand-500 hover:text-brand-500;
+  }
+  .btn-sm { @apply px-3 py-1.5 text-[11.5px]; }
+  .btn-danger { @apply bg-red-50 text-red-600 hover:bg-red-100; }
+
+  /* --- Badges / Tags --- */
+  .badge {
+    @apply inline-flex items-center gap-1 text-[11px] font-semibold
+           px-2 py-[3px] rounded-full;
+  }
+  .badge-up   { @apply bg-emerald-50 text-emerald-700; }
+  .badge-down { @apply bg-red-50    text-red-700; }
+  .badge-neu  { @apply bg-gray-100  text-gray-600; }
+  .badge-warn { @apply bg-amber-50  text-amber-700; }
+  .badge-info { @apply bg-blue-50   text-blue-700; }
+
+  .tag {
+    @apply inline-flex items-center text-[11.5px] font-medium
+           px-2.5 py-1 rounded-md;
+  }
+
+  /* --- Card --- */
+  .card {
+    @apply bg-white rounded-xl border border-gray-100 shadow-card
+           transition-all duration-200;
+  }
+  .card:hover { @apply shadow-card-hover; }
+
+  /* --- Form Inputs --- */
+  .form-input {
+    @apply w-full px-3 py-2.5 border border-gray-200 rounded-lg
+           font-sans text-[13.5px] text-navy bg-sand-50
+           outline-none transition-all duration-200;
+  }
+  .form-input:focus {
+    @apply border-brand-500 bg-white ring-2 ring-brand-500/10;
+  }
+  .form-label {
+    @apply block text-[12px] font-medium text-gray-500 mb-1.5;
+  }
+
+  /* --- Tab Button --- */
+  .tab-btn {
+    @apply px-4 py-2.5 text-[13px] font-normal text-gray-500
+           border-b-2 border-transparent -mb-px cursor-pointer
+           transition-all duration-200 bg-transparent border-x-0 border-t-0
+           font-sans;
+  }
+  .tab-btn:hover:not(.active) { @apply text-navy; }
+  .tab-btn.active {
+    @apply text-navy font-semibold border-b-brand-500;
+  }
+
+  /* --- Progress Bar --- */
+  .progress-track {
+    @apply flex-1 h-1.5 bg-sand rounded-full overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* --- Toast --- */
+  .toast {
+    @apply fixed bottom-6 right-6 bg-navy text-white px-4 py-3
+           rounded-xl text-[13px] flex items-center gap-2.5 z-50
+           shadow-modal;
+    animation: slideUp 0.3s ease;
+  }
+
+  /* --- Filter Chip --- */
+  .filter-chip {
+    @apply px-3 py-1 rounded-full text-[12px] border border-gray-200
+           cursor-pointer transition-all duration-150 bg-sand text-gray-500
+           font-sans;
+  }
+  .filter-chip:hover  { @apply border-brand-500 text-brand-500; }
+  .filter-chip.active { @apply bg-navy text-white border-navy; }
+}
+
+@layer utilities {
+  .font-heading { font-family: 'Syne', sans-serif; }
+  .font-sans    { font-family: 'DM Sans', sans-serif; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.animate-fadeIn  { animation: fadeIn  0.2s ease; }
+.animate-scaleIn { animation: scaleIn 0.2s ease; }
